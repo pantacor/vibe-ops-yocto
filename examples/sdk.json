@@ -1,0 +1,16 @@
+{
+  "name": "vibe-sdk-image-qemux86-64",
+  "version": "5.0-20261124120000",
+  "machine": "qemux86-64",
+  "target": "x86_64-poky-linux",
+  "tune": "core2-64",
+  "libc": "glibc",
+  "distro": "poky",
+  "distro_version": "5.0",
+  "image": "core-image-minimal",
+  "sdk_image": "vibe-sdk-image",
+  "build_id": "20261124120000",
+  "file": "poky-glibc-x86_64-vibe-sdk-image-core2-64-qemux86-64-toolchain-5.0.sh",
+  "packages": "/etc/vibe-ops/packages.json",
+  "sdk_packages": "usr/share/vibe-sdk/packages.json"
+}

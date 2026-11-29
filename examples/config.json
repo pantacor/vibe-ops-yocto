@@ -1,0 +1,12 @@
+{
+	"root": "/",
+	"folders": ["/etc", "/usr"],
+	"state_dir": "/var/lib/vibe-ops",
+	"socket": "/run/vibe-ops.sock",
+	"manager": "auto",
+	"services": [],
+	"self_service": "vibe-ops",
+	"log_file": "/var/log/messages",
+	"sdk_file": "/etc/vibe-ops/sdk.json",
+	"devmode": {"enabled": true}
+}

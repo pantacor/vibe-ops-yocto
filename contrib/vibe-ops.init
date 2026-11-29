@@ -1,0 +1,31 @@
+#!/bin/sh
+# init.d script for sysvinit and BusyBox init
+NAME=vibe-ops
+DAEMON=/usr/sbin/vibe-ops
+PIDFILE=/run/$NAME.pid
+
+running() {
+	[ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
+}
+
+case "$1" in
+start)
+	start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON" -- serve --config /etc/vibe-ops/config.json
+	;;
+stop)
+	start-stop-daemon -K -p "$PIDFILE" && rm -f "$PIDFILE"
+	;;
+restart)
+	"$0" stop
+	"$0" start
+	;;
+status)
+	# exit 0 when running, 3 when stopped
+	running && exit 0
+	exit 3
+	;;
+*)
+	echo "usage: $0 {start|stop|restart|status}" >&2
+	exit 2
+	;;
+esac

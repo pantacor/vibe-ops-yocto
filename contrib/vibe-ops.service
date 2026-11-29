@@ -1,0 +1,10 @@
+[Unit]
+Description=Vibe ops: the functions AI coding tools use to work on this device
+After=local-fs.target
+
+[Service]
+ExecStart=/usr/sbin/vibe-ops serve --config /etc/vibe-ops/config.json
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
